@@ -1,0 +1,162 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #100b20;
+  color: #f5eaff;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: #1b1030;
+  border-bottom: 1px solid #49266e;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.logo span {
+  color: #c18aff;
+}
+
+button, .main-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 11px 18px;
+  background: #873dde;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px;
+  background: linear-gradient(135deg, #281044, #100b20);
+}
+
+.hero h1 {
+  font-size: clamp(25px, 5vw, 42px);
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #d0b5ed;
+  margin-bottom: 28px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+h2 {
+  color: #d4aaff;
+  margin-bottom: 22px;
+}
+
+#search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #68418f;
+  border-radius: 10px;
+  background: #211436;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.game-card {
+  background: #211436;
+  border: 1px solid #543276;
+  border-radius: 15px;
+  padding: 22px;
+  transition: 0.3s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+  border-color: #bd83ff;
+}
+
+.game-icon {
+  background: #392052;
+  border-radius: 12px;
+  text-align: center;
+  padding: 28px;
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+.game-card h3 {
+  margin-bottom: 12px;
+}
+
+.game-card p,
+.updates p,
+.community p {
+  color: #c9b4df;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.download-btn {
+  width: 100%;
+  background: #57377a;
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+.updates, .community {
+  background: #211436;
+  border: 1px solid #543276;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 30px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  background: #1b1030;
+  color: #bda4d5;
+  margin-top: 40px;
+}
+
+footer p {
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+@media (max-width: 500px) {
+  header {
+    padding: 15px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .hero {
+    padding: 55px 15px;
+  }
+}

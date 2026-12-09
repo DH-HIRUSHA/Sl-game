@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SL GAMES Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .admin-box {
+      max-width: 420px;
+      margin: 70px auto;
+      padding: 25px;
+      background: #211238;
+      border: 1px solid #8b35ff;
+      border-radius: 15px;
+    }
+    .admin-box h2 { margin-bottom: 20px; }
+    .admin-box input {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+    }
+    .admin-box button { width: 100%; margin-top: 10px; }
+    #message { margin-top: 15px; color: #e2caff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎮 SL GAMES</h1>
+  <span>ADMIN PANEL</span>
+</header>
+
+<div class="admin-box">
+  <h2>🔐 Admin Login</h2>
+
+  <input id="email" type="email"
+    placeholder="Admin Email">
+
+  <input id="password" type="password"
+    placeholder="Password">
+
+  <button id="loginBtn">Login</button>
+
+  <p id="message"></p>
+</div>
+
+<script type="module">
+import { auth } from "./firebase.js";
+import {
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const ADMIN_UID = "putPYqji5ANu8cn9xmDECRzV4V13";
+
+document.getElementById("loginBtn").onclick = async () => {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("message");
+
+  if (!email || !password) {
+    message.textContent = "Email සහ Password ඇතුළත් කරන්න.";
+    return;
+  }
+
+  message.textContent = "Login වෙමින් පවතී...";
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
+
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      message.textContent = "Admin අවසරය නැත!";
+      return;
+    }
+
+    message.textContent = "Admin Login සාර්ථකයි!";
+    window.location.href = "dashboard.html";
+
+  } catch (error) {
+    message.textContent = "Login අසාර්ථකයි. Email සහ Password පරීක්ෂා කරන්න.";
+  }
+};
+</script>
+
+</body>
+</html>

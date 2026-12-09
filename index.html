@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SL GAMES</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🎮 SL <span>GAMES</span></div>
+  <button id="languageBtn" onclick="changeLanguage()">English</button>
+</header>
+
+<section class="hero">
+  <h1 data-si="SL GAMES වෙත සාදරයෙන් පිළිගනිමු!"
+      data-en="WELCOME TO SL GAMES">
+      SL GAMES වෙත සාදරයෙන් පිළිගනිමු!
+  </h1>
+
+  <p data-si="ඔබේ ප්‍රියතම Games එකම තැනකින්!"
+     data-en="Your Gaming World Starts Here!">
+     ඔබේ ප්‍රියතම Games එකම තැනකින්!
+  </p>
+
+  <a href="#games" class="main-btn"
+     data-si="Games බලන්න"
+     data-en="Explore Games">Games බලන්න</a>
+</section>
+
+<main>
+  <section id="games">
+    <h2 data-si="🔥 අලුත් Games" data-en="🔥 Latest Games">
+      🔥 අලුත් Games
+    </h2>
+
+    <input id="search" type="search"
+      placeholder="Game එකක් සොයන්න..."
+      oninput="searchGames()">
+
+    <div class="game-grid">
+
+      <div class="games" id="games">
+        <div class="game-icon">🚌</div>
+        <h3>Sri Lanka Bus Simulator</h3>
+        <p data-si="ශ්‍රී ලංකාවේ බස් රථ ක්‍රීඩාව"
+           data-en="Sri Lankan Bus Driving Game">
+           ශ්‍රී ලංකාවේ බස් රථ ක්‍රීඩාව
+        </p>
+        <button class="download-btn" disabled
+          data-si="ඉදිරියේදී Download"
+          data-en="Coming Soon">ඉදිරියේදී Download</button>
+      </>
+
+      <div class="games" id="games">
+  <p>Games Load වෙමින් පවතී...</p>
+</div>
+        <div class="game-icon">🏎️</div>
+        <h3>SL Racing Game</h3>
+        <p data-si="වේගවත් Racing අත්දැකීමක්"
+           data-en="Enjoy the Racing Experience">
+           වේගවත් Racing අත්දැකීමක්
+        </p>
+        <button class="download-btn" disabled
+          data-si="ඉදිරියේදී Download"
+          data-en="Coming Soon">ඉදිරියේදී Download</button>
+      </>
+
+      <div class="games" id="games">
+  <p>Games Load වෙමින් පවතී...</p>
+</div>
+        <div class="game-icon">⚔️</div>
+        <h3>Adventure Game</h3>
+        <p data-si="ත්‍රාසජනක ක්‍රීඩා අත්දැකීමක්"
+           data-en="An Amazing Adventure">
+           ත්‍රාසජනක ක්‍රීඩා අත්දැකීමක්
+        </p>
+        <button class="download-btn" disabled
+          data-si="ඉදිරියේදී Download"
+          data-en="Coming Soon">ඉදිරියේදී Download</button>
+      </>
+        
+<section class="updates">
+  <h2>📢 Latest Updates</h2>
+  <div id="updatesList">
+    <p>Updates Load වෙමින් පවතී...</p>
+  </div>
+</section>
+
+<script type="module" src="updates.js"></script>
+
+
+  
+<section class="community">
+  <h2>💬 SL GAMES Community</h2>
+
+  <form id="commentForm">
+    <input
+      id="commentName"
+      type="text"
+      placeholder="ඔබේ නම"
+      maxlength="40"
+      required
+    >
+
+    <textarea
+      id="commentText"
+      placeholder="ඔබේ Comment එක ලියන්න..."
+      maxlength="500"
+      required
+    ></textarea>
+
+    <button type="submit">Comment යවන්න</button>
+  </form>
+
+  <p id="commentMessage"></p>
+
+  <h3>අලුත් Comments</h3>
+  <div id="commentsList"></div>
+</section>
+
+<script type="module" src="comments.js"></script>
+
+
+  <section class="community">
+    <h2 data-si="💬 Community" data-en="💬 Community">
+      💬 Community
+    </h2>
+    <p data-si="ඔබේ අදහස් සහ යෝජනා අප සමඟ බෙදාගන්න."
+       data-en="Share your ideas and suggestions with us.">
+       ඔබේ අදහස් සහ යෝජනා අප සමඟ බෙදාගන්න.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <div class="logo">SL <span>GAMES</span></div>
+  <p>© 2026 SL GAMES. All Rights Reserved.</p>
+</footer>
+
+<script>
+let currentLanguage = "si";
+
+function changeLanguage() {
+  currentLanguage = currentLanguage === "si" ? "en" : "si";
+
+  document.querySelectorAll("[data-si]").forEach(element => {
+    element.textContent = element.dataset[currentLanguage];
+  });
+
+  document.getElementById("languageBtn").textContent =
+    currentLanguage === "si" ? "English" : "සිංහල";
+
+  document.getElementById("search").placeholder =
+    currentLanguage === "si"
+      ? "Game එකක් සොයන්න..."
+      : "Search games...";
+}
+
+function searchGames() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  document.querySelectorAll(".game-card").forEach(card => {
+    card.style.display =
+      card.textContent.toLowerCase().includes(query) ? "" : "none";
+  });
+}
+</script>
+
+<script type="module" src="games.js"></script>
+</html>
+<script>
+  // කලින් තිබුණු JavaScript Code
+</script>
+
+<script type="module" src="games.js"></script>
+</body>
+</html>
