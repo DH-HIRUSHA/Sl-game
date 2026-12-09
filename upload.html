@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SL GAMES - Private Upload</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#10051f;color:white;font-family:Arial}
+.container{max-width:500px;margin:30px auto;background:#241039;padding:22px;border-radius:16px}
+h2{text-align:center;color:#c77dff}
+input,textarea,button{width:100%;padding:13px;margin:9px 0;border:0;border-radius:8px}
+input,textarea{background:#eee;color:#111}
+button{background:#9b4dff;color:white;font-weight:bold;font-size:16px}
+#status{color:#d9b5ff;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>🎮 SL GAMES UPLOAD</h2>
+
+<div id="loginBox">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+</div>
+
+<div id="uploadBox" hidden>
+<h3>Upload New Game</h3>
+<input id="gameName" placeholder="Game Name">
+<textarea id="description" placeholder="Game Description"></textarea>
+<input id="version" placeholder="Game Version">
+<label>Game Cover Image</label>
+<input id="cover" type="file" accept="image/*">
+<label>Game APK File</label>
+<input id="apk" type="file" accept=".apk">
+<button id="uploadBtn">UPLOAD GAME</button>
+<button id="logoutBtn">Logout</button>
+</div>
+
+<p id="status"></p>
+</div>
+
+<script type="module">
+import {auth,db,storage} from "./firebase.js";
+import {
+signInWithEmailAndPassword,
+onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+collection,addDoc,serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {
+ref,uploadBytes,getDownloadURL
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
+const ADMIN_UID="putPYqji5ANu8cn9xmDECRzV4V13";
+
+const loginBox=document.getElementById("loginBox");
+const uploadBox=document.getElementById("uploadBox");
+const statusText=document.getElementById("status");
+
+onAuthStateChanged(auth,user=>{
+if(user && user.uid===ADMIN_UID){
+loginBox.hidden=true;
+uploadBox.hidden=false;
+}else{
+loginBox.hidden=false;
+uploadBox.hidden=true;
+}
+});
+
+document.getElementById("loginBtn").onclick=async()=>{
+try{
+statusText.textContent="Login වෙමින් පවතී...";
+await signInWithEmailAndPassword(
+auth,
+document.getElementById("email").value,
+document.getElementById("password").value
+);
+}catch(error){
+statusText.textContent="Login Error: "+error.message;
+}
+};
+
+document.getElementById("logoutBtn").onclick=async()=>{
+await signOut(auth);
+statusText.textContent="Logged out";
+};
+
+document.getElementById("uploadBtn").onclick=async()=>{
+const user=auth.currentUser;
+if(!user || user.uid!==ADMIN_UID){
+statusText.textContent="Admin permission නැහැ!";
+return;
+}
+
+const name=document.getElementById("gameName").value.trim();
+const description=document.getElementById("description").value.trim();
+const version=document.getElementById("version").value.trim();
+const cover=document.getElementById("cover").files[0];
+const apk=document.getElementById("apk").files[0];
+
+if(!name || !description || !version || !cover || !apk){
+statusText.textContent="සියලු විස්තර සහ Files ලබා දෙන්න.";
+return;
+}
+if(cover.size>10*1024*1024){
+statusText.textContent="Image එක 10MB ට වඩා අඩු විය යුතුයි.";
+return;
+}
+if(apk.size>=500*1024*1024){
+statusText.textContent="APK එක 500MB ට වඩා අඩු විය යුතුයි.";
+return;
+}
+
+try{
+statusText.textContent="Uploading... කරුණාකර ඉන්න.";
+
+const coverRef=ref(storage,"images/"+Date.now()+"_"+cover.name);
+await uploadBytes(coverRef,cover);
+const imageUrl=await getDownloadURL(coverRef);
+
+const apkRef=ref(storage,"games/"+Date.now()+"_"+apk.name);
+await uploadBytes(apkRef,apk);
+const downloadUrl=await getDownloadURL(apkRef);
+
+await addDoc(collection(db,"games"),{
+title:name,
+description:description,
+version:version,
+imageUrl:imageUrl,
+downloadUrl:downloadUrl,
+createdAt:serverTimestamp()
+});
+
+statusText.textContent="✅ Game Upload සාර්ථකයි!";
+document.getElementById("gameName").value="";
+document.getElementById("description").value="";
+document.getElementById("version").value="";
+document.getElementById("cover").value="";
+document.getElementById("apk").value="";
+
+}catch(error){
+statusText.textContent="Upload Error: "+error.message;
+}
+};
+</script>
+</body>
+</html>
